@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast | Live Weather Dashboard</title>
+  <meta name="description" content="Live weather and five-day forecast for any city, powered by Open-Meteo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='24' r='14' fill='%23fbbf24'/%3E%3Cpath d='M20 52a11 11 0 010-22 15 15 0 0128 4 9 9 0 01-2 18z' fill='%23e0f2fe'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar glass">
+    <div>
+      <h1><span aria-hidden="true">🌤️</span> SkyCast</h1>
+      <p id="today"></p>
+    </div>
+    <div class="controls">
+      <div class="units" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="c" aria-pressed="true">°C</button>
+        <button type="button" data-unit="f" aria-pressed="false">°F</button>
+      </div>
+      <button type="button" id="refresh-btn" class="icon-btn" aria-label="Refresh weather" title="Refresh">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <form id="search-form" class="search glass" role="search" novalidate>
+      <label class="sr-only" for="city-input">City name</label>
+      <input type="search" id="city-input" placeholder="Search a city, for example London" maxlength="80" autocomplete="off" aria-describedby="message">
+      <button type="submit" id="search-btn">Search</button>
+    </form>
+
+    <p id="message" class="message" role="alert" hidden></p>
+
+    <div id="loader" class="loader" role="status" hidden>
+      <span class="spinner" aria-hidden="true"></span> Fetching weather…
+    </div>
+
+    <div id="dashboard" hidden>
+      <section class="current glass" aria-labelledby="city-name">
+        <div>
+          <h2 id="city-name"></h2>
+          <p id="local-date" class="soft"></p>
+          <p class="temperature" id="temperature"></p>
+          <p class="condition" id="condition"></p>
+        </div>
+        <div class="big-icon" id="weather-icon" role="img"></div>
+      </section>
+
+      <section class="details" aria-label="Weather details">
+        <article class="card glass"><span aria-hidden="true">🌡️</span><h3>Feels like</h3><p id="feels-like"></p></article>
+        <article class="card glass"><span aria-hidden="true">💧</span><h3>Humidity</h3><p id="humidity"></p></article>
+        <article class="card glass"><span aria-hidden="true">💨</span><h3>Wind speed</h3><p id="wind"></p></article>
+        <article class="card glass"><span aria-hidden="true">🧭</span><h3>Pressure</h3><p id="pressure"></p></article>
+        <article class="card glass"><span aria-hidden="true">👁️</span><h3>Visibility</h3><p id="visibility"></p></article>
+      </section>
+
+      <section aria-labelledby="forecast-title">
+        <h2 class="section-title" id="forecast-title">Five-day forecast</h2>
+        <ul id="forecast" class="forecast"></ul>
+      </section>
+
+      <p class="updated soft" id="updated"></p>
+    </div>
+  </main>
+
+  <footer>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> · City data from GeoNames</footer>
+
+  <noscript><p class="message">Please enable JavaScript to use SkyCast.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
